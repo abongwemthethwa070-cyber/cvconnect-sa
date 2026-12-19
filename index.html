@@ -1,171 +1,34 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CvConnect SA - by Abongwe Mthethwa</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="https://via.placeholder.com/512x512/007A33/FFFFFF?text=CV">
+<title>CVConnect SA - Jobs in South Africa</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f2f2f2}
-header{background:#007A33;color:white;padding:25px 15px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:5px 0 0;opacity:0.9}
-.owner{background:#FFB81C;color:black;padding:8px;text-align:center;font-weight:bold;font-size:14px}
-.container{max-width:700px;margin:auto;padding:15px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:15px}
-button{background:#007A33;color:white;border:none;padding:14px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:5px}
-button.yellow{background:#FFB81C;color:black}
-button.blue{background:#0057B8}
-.small{font-size:13px;color:#555}
-.job{border-left:5px solid #FFB81C}
-.top{display:flex;gap:10px}
-.top button{flex:1}
-.cvbox{border:1px solid #eee;padding:15px;border-radius:10px;margin-top:10px}
-footer{background:#111;color:white;text-align:center;padding:20px;margin-top:20px;font-size:14px}
-footer b{color:#FFB81C}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4}
+header{background:#007A33;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+header p{margin:5px 0 0}
+.search{padding:15px;background:white;margin:15px;border-radius:10px}
+.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
+.job{background:white;margin:0 15px 15px;padding:15px;border-radius:10px}
+.job h3{margin:0 0 5px;color:#007A33}
+.job p{margin:3px 0;color:#555}
+.apply{background:#007A33;color:white;border:none;padding:10px 20px;border-radius:8px;font-size:16px;width:100%;margin-top:10px}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>CvConnect SA 🇿🇦</h1>
-<p>Your CV. Your Future. Your Job.</p>
+<h1>CVConnect SA 🇿🇦</h1>
+<p>Find Jobs. Build Your CV. Get Hired.</p>
 </header>
-<div class="owner">Founded & Owned by Abongwe Mthethwa | Umlazi, KwaZulu-Natal</div>
-
-<div class="container">
-<div class="top">
-<button onclick="showTab('create')">Create CV</button>
-<button class="yellow" onclick="showTab('jobs')">Find Jobs</button>
-<button class="blue" onclick="showTab('mycv')">My CV</button>
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search jobs... e.g. Cashier, Durban" onkeyup="filterJobs()">
 </div>
-
-<div id="create" class="card">
-<h2>1. Create Your CV</h2>
-<p class="small">Fill in your details. Employers will see this.</p>
-<input id="name" placeholder="Full Name *">
-<input id="phone" placeholder="Phone Number * e.g. 071 123 4567">
-<input id="location" placeholder="Location e.g. Umlazi, Durban">
-<select id="jobType">
-<option>General Worker</option>
-<option>Retail / Cashier</option>
-<option>Security Guard</option>
-<option>Driver - Code 10 / 14</option>
-<option>Admin / Office</option>
-<option>Hospitality / Waiter</option>
-<option>Construction</option>
-<option>Cleaning</option>
-<option>Other</option>
-</select>
-<textarea id="school" rows="2" placeholder="School / Education e.g. Matric, Grade 12, 2024"></textarea>
-<textarea id="experience" rows="4" placeholder="Experience & Skills..."></textarea>
-<input type="file" id="cvFile" accept=".pdf,.doc,.docx,.jpg,.png">
-<button onclick="saveCV()">SAVE MY CV ✅</button>
-<p id="msg" style="color:green;font-weight:bold;"></p>
-</div>
-
-<div id="jobs" class="card" style="display:none;">
-<h2>2. Jobs Near Umlazi & Durban</h2>
-<div class="card job">
-<h3>Cashier - PEP - Umlazi Mega City</h3>
-<p>Umlazi | R4,500/month | Full Time</p>
-<button class="yellow" onclick="applyJob('Cashier - PEP Umlazi')">Apply With My CV</button>
-</div>
-<div class="card job">
-<h3>General Worker - Shoprite</h3>
-<p>Durban | R5,000/month | Full Time</p>
-<button class="yellow" onclick="applyJob('General Worker - Shoprite')">Apply With My CV</button>
-</div>
-<div class="card job">
-<h3>Security Guard - Fidelity</h3>
-<p>Durban | R6,500/month | Full Time</p>
-<button class="yellow" onclick="applyJob('Security Guard - Fidelity')">Apply With My CV</button>
-</div>
-<div class="card job">
-<h3>Packer - Warehouse</h3>
-<p>Isipingo | R4,800/month | Full Time</p>
-<button class="yellow" onclick="applyJob('Packer - Warehouse')">Apply With My CV</button>
-</div>
-<p id="applyMsg" style="color:green;font-weight:bold;"></p>
-</div>
-
-<div id="mycv" class="card" style="display:none;">
-<h2>3. My Saved CV</h2>
-<div id="cvList"><p class="small">No CV saved yet. Go to Create CV first.</p></div>
-<button onclick="downloadCV()">Download My CV</button>
-<button class="blue" onclick="shareCV()">Share My CV On WhatsApp</button>
-</div>
-
-<div class="card">
-<h3>About CvConnect SA</h3>
-<p class="small">CvConnect SA was created by <b>Abongwe Mthethwa</b> from Umlazi, KwaZulu-Natal, to help young South Africans connect their CVs to real jobs without paying agents or falling for scams.<br><br>Age 18 | Founder & Owner</p>
-</div>
-
-</div>
-
-<footer>
-<b>CvConnect SA</b><br>
-Owned by Abongwe Mthethwa<br>
-Umlazi, KwaZulu-Natal, South Africa<br>
-© 2026 All Rights Reserved
-</footer>
-
-<script>
-let myCV = null;
-function showTab(tab){
-document.getElementById('create').style.display='none';
-document.getElementById('jobs').style.display='none';
-document.getElementById('mycv').style.display='none';
-document.getElementById(tab).style.display='block';
-}
-function saveCV(){
-let name=document.getElementById('name').value;
-let phone=document.getElementById('phone').value;
-let location=document.getElementById('location').value;
-let jobType=document.getElementById('jobType').value;
-let school=document.getElementById('school').value;
-let experience=document.getElementById('experience').value;
-if(!name || !phone){alert("Please fill in your Name and Phone Number");return;}
-myCV={name,phone,location,jobType,school,experience};
-document.getElementById('msg').innerText="CV Saved! Go to My CV to see it.";
-updateCVDisplay();
-showTab('mycv');
-}
-function updateCVDisplay(){
-if(!myCV) return;
-document.getElementById('cvList').innerHTML=`
-<div class="cvbox">
-<h3>${myCV.name}</h3>
-<p><b>Phone:</b> ${myCV.phone}<br>
-<b>Location:</b> ${myCV.location}<br>
-<b>Wanted Job:</b> ${myCV.jobType}<br>
-<b>Education:</b> ${myCV.school}<br>
-<b>Experience:</b> ${myCV.experience}</p>
-<p class="small">Created with CvConnect SA - by Abongwe Mthethwa</p>
-</div>`;
-}
-function applyJob(jobName){
-if(!myCV){alert("Create your CV first before applying!");showTab('create');return;}
-document.getElementById('applyMsg').innerText="You applied for "+jobName+" with your CV! Good luck "+myCV.name;
-}
-function downloadCV(){
-if(!myCV){alert("Create CV first");return;}
-let text="CvConnect SA - by Abongwe Mthethwa\n\nCV\n\nName: "+myCV.name+"\nPhone: "+myCV.phone+"\nLocation: "+myCV.location+"\nJob: "+myCV.jobType+"\nEducation: "+myCV.school+"\nExperience: "+myCV.experience;
-let blob=new Blob([text],{type:'text/plain'});
-let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);
-a.download=myCV.name+"_CV.txt";
-a.click();
-}
-function shareCV(){
-if(!myCV){alert("Create CV first");return;}
-let text="Hi, I am "+myCV.name+" from "+myCV.location+". I am looking for work as "+myCV.jobType+". My number is "+myCV.phone+". Experience: "+myCV.experience+" - Sent via CvConnect SA by Abongwe Mthethwa";
-let url="https://wa.me/?text="+encodeURIComponent(text);
-window.open(url,'_blank');
-}
-</script>
-</body>
-</html>
-
-
+<div id="jobs">
+<div class="job"><h3>Cashier - Durban</h3><p>📍 Durban, KZN | 💰 R5,500 / month</p><p>Shoprite - No experience needed. Matric required.</p><button class="apply" onclick="alert('Application sent! We will contact you.')">Apply Now</button></div>
+<div class="job"><h3>Security Guard - Johannesburg</h3><p>📍 Johannesburg, GP | 💰 R6,500 / month</p><p>Fidelity - PSIRA required.</p><button class="apply" onclick="alert('Application sent! We will contact you.')">Apply Now</button></div>
+<div class="job"><h3>Cleaner - Cape
