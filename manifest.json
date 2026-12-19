@@ -1,0 +1,15 @@
+{
+  "name": "CVConnect SA",
+  "short_name": "CVConnect",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007A33",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/512x512/007A33/FFFFFF?text=CV",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
