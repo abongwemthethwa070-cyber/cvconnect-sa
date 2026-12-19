@@ -5,30 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="https://via.placeholder.com/512x512/007A33/FFFFFF?text=CV">
-<title>CVConnect SA - Jobs in South Africa</title>
+<title>CVConnect SA - Jobs & CV Maker</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4}
 header{background:#007A33;color:white;padding:20px;text-align:center}
 header h1{margin:0}
-header p{margin:5px 0 0}
-.search{padding:15px;background:white;margin:15px;border-radius:10px}
-.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
-.job{background:white;margin:0 15px 15px;padding:15px;border-radius:10px}
+.tabs{display:flex;background:white}
+.tabs button{flex:1;padding:15px;border:none;background:white;font-size:17px;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#007A33;color:white}
+.card{background:white;margin:15px;padding:15px;border-radius:10px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
 .job h3{margin:0 0 5px;color:#007A33}
 .job p{margin:3px 0;color:#555}
-.apply{background:#007A33;color:white;border:none;padding:10px 20px;border-radius:8px;font-size:16px;width:100%;margin-top:10px}
+.apply,.btn{background:#007A33;color:white;border:none;padding:12px;border-radius:8px;font-size:16px;width:100%;margin-top:10px}
+#cvPreview{background:white;border:2px solid #007A33;padding:20px;margin-top:15px}
+#cvPreview h2{color:#007A33;margin:0}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-<h1>CVConnect SA 🇿🇦</h1>
-<p>Find Jobs. Build Your CV. Get Hired.</p>
-</header>
-<div class="search">
-<input type="text" id="searchInput" placeholder="Search jobs... e.g. Cashier, Durban" onkeyup="filterJobs()">
+<header><h1>CVConnect SA 🇿🇦</h1><p>Find Jobs. Build Your CV. Get Hired.</p></header>
+<div class="tabs">
+<button id="tabJobs" class="active" onclick="showTab('jobs')">💼 Jobs</button>
+<button id="tabCV" onclick="showTab('cv')">📄 Build My CV</button>
 </div>
+<div id="jobsTab">
+<div class="card"><input type="text" id="searchInput" placeholder="Search jobs... e.g. Cashier, Durban" onkeyup="filterJobs()"></div>
 <div id="jobs">
-<div class="job"><h3>Cashier - Durban</h3><p>📍 Durban, KZN | 💰 R5,500 / month</p><p>Shoprite - No experience needed. Matric required.</p><button class="apply" onclick="alert('Application sent! We will contact you.')">Apply Now</button></div>
-<div class="job"><h3>Security Guard - Johannesburg</h3><p>📍 Johannesburg, GP | 💰 R6,500 / month</p><p>Fidelity - PSIRA required.</p><button class="apply" onclick="alert('Application sent! We will contact you.')">Apply Now</button></div>
-<div class="job"><h3>Cleaner - Cape
+<div class="card job"><h3>Cashier - Durban</h3><p>📍 Durban, KZN | 💰 R5,500 / month</p><p>Shoprite - No experience needed. Matric required.</p><button class="apply" onclick="alert('Application sent! Use your CV to apply.')">Apply Now</button></div>
+<div class="card job"><h3>Security Guard - Johannesburg</h3><p>📍 Johannesburg, GP | 💰 R6,500 / month</p><p>Fidelity - PSIRA required.</p><button class="apply" onclick="alert('Application sent! Use your CV to apply.')">Apply Now</button></div>
+<div class="card job"><h3>Cleaner - Cape Town</h3><p>📍 Cape Town, WC | 💰 R4,800 / month</p><p>CleanCo - Immediate start.</p><button class="apply" onclick="alert('Application sent! Use your CV to apply.')">Apply Now</button></div>
+<div class="card job"><h3>Delivery Driver - Pretoria</h3><p>📍 Pretoria, GP | 💰 R7,000 / month</p><p>Mr D - Valid licence required.</p><button class="apply" onclick="alert('Application sent! Use your CV to apply.')">Apply Now</button></div>
+</div>
+</div>
+<div id="cvTab" style="display:none">
+<div class="card">
+<h2 style="color:#007A33">Create Your CV - FREE</h2>
+<input id="fullName" placeholder="Full Name - e.g. Thabo Mokoena">
+<input id="phone" placeholder="Phone / WhatsApp - e.g. 071 123 4567">
+<input id="email" placeholder="Email - e.g. thabo@gmail.com">
+<input id="location" placeholder="Location - e.g. Durban, KZN">
+<select id="jobWant"><option>Job I Want: Cashier</option><option>Job I Want: Security Guard</option><option>Job I Want: Cleaner</option><option>Job I Want: Driver</option><option>Job I Want: General Worker</option><option>Job I Want: Retail</option></select>
+<textarea id="education" placeholder="Education - e.g. Matric, Durban High School, 2023"></textarea>
+<textarea id="experience" placeholder="Experience - e.g. Worked at Shoprite 2023-2024, helped customers"></textarea>
+<textarea id="skills" placeholder="Skills - e.g. Hard working, On time, Good with people"></textarea>
+<button class="btn" onclick="makeCV()">✨ Make My CV</button>
+<div id="cvPreview" style="display:none"></div>
+<button class="btn" id="printBtn" style="display:none;background:#111" onclick="window.print()">🖨️ Download / Print CV</button>
+</div>
+</div>
+<footer>© 2026 CVConnect SA</footer>
+<script>
+function showTab(t){document.getElementById('jobsTab').style.display=t==='jobs'?'block':'none';document.getElementById('cvTab').style.display=t==='cv'?'block':'none';document.getElementById('tabJobs').className=t==='jobs'?'active':'';document.getElementById('tabCV').className=t==='cv'?'active':''}
+function filterJobs(){let q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.job').forEach(j=>{j.style.display=j.textContent.toLowerCase().includes(q)?'block':'none'})}
+function makeCV(){let n=document.getElementById('fullName').value||'Your Name';let p=document.getElementById('phone').value;let e=document.getElementById('email').value;let l=document.getElementById('location').value;let j=document.getElementById('jobWant').value;let ed=document.getElementById('education').value;let ex=document.getElementById('experience').value;let s=document.getElementById('skills').value;let d=document.getElementById('cvPreview');d.style.display='block';document.getElementById('printBtn').style.display='block';d.innerHTML='<h2>'+n+'</h2><p>'+l+' | '+p+' | '+e+'</p><hr><h3>Objective</h3><p>Hard working and reliable person seeking a position as '+j+'. Ready to start immediately.</p><h3>Education</h3><p>'+ed+'</p><h3>Experience</h3><p>'+ex+'</p><h3>Skills</h3><p>'+s+'</p><p style="font-size:12px;color:#888">Made with CVConnect SA</p>';alert('Your CV is ready! Scroll down to see it.')}
+</script>
+</body>
+</html>
